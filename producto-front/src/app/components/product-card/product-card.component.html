@@ -1,0 +1,26 @@
+<div class="product-card" [class.out-of-stock]="!producto.stock">
+  <div class="product-header">
+    <h3 class="product-name">{{ producto.nombre }}</h3>
+    <span class="stock-badge" [class.in-stock]="producto.stock" [class.out-of-stock-badge]="!producto.stock">
+      {{ producto.stock ? 'En Stock' : 'Sin Stock' }}
+    </span>
+  </div>
+  
+  <div class="product-body">
+    <div class="product-price">
+      <span class="currency">$</span>
+      <span class="amount">{{ producto.precio | number:'1.2-2' }}</span>
+    </div>
+    
+    <div class="product-info">
+      <p class="quantity">
+        <strong>Cantidad:</strong> {{ producto.cantidad }} unidades
+      </p>
+    </div>
+  </div>
+  
+  <div class="product-footer">
+    <span class="product-id">ID: {{ producto.id }}</span>
+  </div>
+</div>
+
